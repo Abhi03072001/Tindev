@@ -77,7 +77,7 @@ userRouter.get("/feed", userAuth, async (req, res) => {
         { _id: { $ne: loggedInUser._id } },
       ],
     })
-      .select(User.safe_data)
+      .select(user_Safe_data)
       .skip(skip)
       .limit(limit);
 

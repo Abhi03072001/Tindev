@@ -20,8 +20,8 @@ const userSchema = new mongoose.Schema({
         if(!validator.isEmail(value)) {
             throw new Error("Email is not valid");
        }
+    }
     },
-},
     password: {
         type: String,
         required: true,
@@ -37,11 +37,11 @@ const userSchema = new mongoose.Schema({
             if(!["male", "female", "other"].includes(value)) {
                 throw new Error("gender data is not valid");
         }
-
-    }, 
-},
+    }
+    },
     photoUrl: {
         type: String,
+        default: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKSzhiQWKfmkIEgC4nK9ShYjiWz6-DJgxeNyMoBLLabBo1e5kzMq_TE9_rFzSJpPow264&usqp=CAU",
     },  
     about: {
         type: String,

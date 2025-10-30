@@ -4,12 +4,14 @@ const userAuth = async (req, res, next) => {
    try {
         // read the token from the request cookies
     const { token } = req.cookies;
+    console.log("Cookies received:", req.cookies);
+    console.log("Token found:", token ? "Yes" : "No");
     if (!token) {
-        throw new Error('No token provided');
+        return res.status(401).send("Please login!");
     }
 
     //validate the token
-    const decodedToken = await jwt.verify(token, 'your_jwt_secret');
+    const decodedToken = await jwt.verify(token, 'your_jwt_secret', { algorithms: ['HS256'] });
     const { userId } = decodedToken;
     //find thr user
     const user = await User.findById(userId);
